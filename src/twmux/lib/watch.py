@@ -911,7 +911,13 @@ def jump_next(socket_path: str) -> AgentRow | None:
     # The client that pressed the key is the most recently active one. Ask
     # tmux rather than $TMUX_PANE: run-shell jobs inherit the server's global
     # environment, whose TMUX_PANE is whatever pane started the server.
-    clients = server.cmd("list-clients", "-F", "#{client_activity} #{client_name} #{pane_id}")
+    # ty: libtmux's EnvironmentMixin annotates cmd as Callable[[Any, Any], ...],
+    # which contradicts its own Server.cmd(cmd, *args).
+    clients = server.cmd(
+        "list-clients",
+        "-F",
+        "#{client_activity} #{client_name} #{pane_id}",  # ty: ignore[too-many-positional-arguments]
+    )
     if not clients.stdout:
         raise RuntimeError("no tmux client attached")
     _, client, current_pane = max(line.split(" ") for line in clients.stdout)
@@ -929,7 +935,7 @@ def jump_next(socket_path: str) -> AgentRow | None:
     result = server.cmd(
         "switch-client",
         "-c",
-        client,
+        client,  # ty: ignore[too-many-positional-arguments]
         "-t",
         pane,
         ";",

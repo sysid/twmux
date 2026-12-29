@@ -16,13 +16,13 @@ dependencies = [
 [project.scripts]
 twmux = "twmux.bin.cli:app"
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
-    "build>=1.0",
+    "bump-my-version>=0.28.0",
     "pytest>=8.0",
     "pytest-cov>=6.0",
     "ruff>=0.9",
-    "twine>=6.0",
+    "ty>=0.0.19",
 ]
 
 [build-system]
@@ -44,7 +44,7 @@ select = ["E", "F", "I", "UP"]
 current_version = "0.12.0"
 parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
 serialize = ["{major}.{minor}.{patch}"]
-tag = true
+tag = false
 tag_name = "v{new_version}"
 commit = true
 message = "Bump version: {current_version} → {new_version}"
@@ -58,6 +58,10 @@ filename = "src/twmux/bin/cli.py"
 filename = "VERSION"
 [[tool.bumpversion.files]]
 filename = "pyproject.toml"
+# The default search is the bare version, which also hits a dependency pin that
+# happens to equal it.
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
