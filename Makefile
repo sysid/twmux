@@ -5,8 +5,9 @@ VERSION   = $(shell cat VERSION 2>/dev/null || echo "0.1.0")
 pkg_src   = src/twmux
 tests_src = tests
 
+# Ordered deliberately: the gate runs BEFORE build, so a failure costs seconds.
 .PHONY: all
-all: clean build  ## Build (GitHub Actions publishes, see `release`)
+all: clean lint ty test build  ## test and build (GitHub Actions publishes, see `release`)
 
 ################################################################################
 # Development \
