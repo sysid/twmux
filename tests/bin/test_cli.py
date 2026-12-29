@@ -1612,7 +1612,8 @@ class TestConfig:
         result = runner.invoke(app, ["config"])
 
         assert result.exit_code == 1
-        assert "exited with status 3" in result.output
+        # Rich wraps at the terminal width; where depends on the length of tmp_path.
+        assert "exited with status 3" in " ".join(result.output.split())
 
     def test_missing_editor_exits_1(self, tmp_path, monkeypatch):
         from twmux.lib import watch
